@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetCare Hub | Your Pet's Happy Place</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Poppins', sans-serif;
+background: white;
+color: green;
+}
+:root {
+--green: green;
+--orange: orange;
+--cream: beige;
+--light: white;
+}
+.navbar {
+background: white;
+padding: 18px 0;
+}
+.navbar-brand {
+color: var(--green);
+font-size: 25px;
+font-weight: 800;
+}
+.navbar-brand span {
+color: var(--orange);
+}
+.nav-link {
+color: green;
+font-weight: 500;
+margin: 0 10px;
+}
+
+    .nav-link:hover {
+      color: var(--orange);
+    }
+
+    .btn-main {
+      background: var(--green);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: 600;
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-main:hover {
+      background: var(--orange);
+      color: white;
+    }
+
+    
+    .hero {
+      background: var(--cream);
+      padding: 85px 0;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--green);
+    }
+
+    .hero h1 span {
+      color: var(--orange);
+    }
+
+    .hero p {
+      color: #667267;
+      font-size: 16px;
+      line-height: 1.9;
+      margin: 22px 0;
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--green);
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #7b8579;
+      margin: 12px auto 40px;
+    }
+
+
+    .service-card {
+      background: white;
+      border: 1px solid #edf0e8;
+      border-radius: 20px;
+      padding: 30px 22px;
+      height: 100%;
+      transition: 0.3s;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    }
+
+    .service-icon {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .service-card h4 {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 19px;
+    }
+
+    .service-card p {
+      color: #7c867c;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+
+    .about {
+      background: var(--light);
+    }
+
+    .about img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 25px;
+    }
+
+    .about h2 {
+      color: var(--green);
+      font-weight: 800;
+      font-size: 36px;
+    }
+
+    .about p {
+      color: #68766a;
+      line-height: 1.9;
+    }
+
+    .check-item {
+      margin: 15px 0;
+      font-weight: 500;
+    }
+
+    .check-item span {
+      color: #e99a49;
+      margin-right: 10px;
+    }
+
+
+
+    .tip-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+      height: 100%;
+    }
+
+    .tip-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .tip-content {
+      padding: 22px;
+    }
+
+    .tip-content h5 {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .tip-content p {
+      color: #788277;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+
+    .cta {
+      background: var(--green);
+      color: white;
+      text-align: center;
+      border-radius: 25px;
+      padding: 60px 20px;
+    }
+
+    .cta h2 {
+      font-size: 36px;
+      font-weight: 800;
+    }
+
+    .cta p {
+      color: #e0e9df;
+      margin: 18px 0 25px;
+    }
+
+    .btn-light-custom {
+      background: var(--orange);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+
+    .contact-box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    }
+
+    .form-control {
+      padding: 13px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+
+    footer {
+      background: #203b2b;
+      color: white;
+      padding: 45px 0 20px;
+    }
+
+    footer h4 {
+      font-weight: 800;
+    }
+
+    footer p, footer a {
+      color: #d2dfd3;
+      font-size: 14px;
+      text-decoration: none;
+      line-height: 2;
+    }
+
+    footer a:hover {
+      color: var(--orange);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #49634f;
+      margin-top: 30px;
+      padding-top: 20px;
+      text-align: center;
+      color: #c5d2c7;
+      font-size: 13px;
+    }
+
+    @media(max-width: 768px) {
+      .hero {
+        padding: 55px 0;
+        text-align: center;
+      }
+
+      .hero img {
+        margin-top: 35px;
+        height: 300px;
+      }
+
+      .section-title {
+        font-size: 29px;
+      }
+
+      .about h2 {
+        font-size: 29px;
+        margin-top: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand" href="#"> PetCare<span>Hub</span></a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tips">Pet Tips</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a href="#contact" class="btn-main">Get In Touch</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="row align-items-center">
+      <div>
+        <h1>Because Every Pet Deserves <span>Love & Care!</span></h1>
+        <p>
+          Your one-stop destination for everything your furry
+          friends need. Discover expert pet care, grooming,
+          nutrition advice and much more.
+        </p>
+        <a href="#services" class="btn-main">Explore Services →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">Our Pet Care Services</h2>
+    <p class="section-subtitle">
+      Everything your pet needs, all in one happy place.
+    </p>
+
+    <div class="row g-4">
+
+      <div>
+        <div class="service-card text-center">
+          <div class="service-icon"></div>
+          <h4>Veterinary Care</h4>
+          <p>Professional health checkups, vaccinations and wellness guidance.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card text-center">
+          <div class="service-icon"></div>
+          <h4>Pet Grooming</h4>
+          <p>Bathing, brushing and grooming to keep your pets fresh and happy.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card text-center">
+          <div class="service-icon"></div>
+          <h4>Pet Nutrition</h4>
+          <p>Healthy food choices and nutrition tips for your furry companions.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card text-center">
+          <div class="service-icon"></div>
+          <h4>Pet Boarding</h4>
+          <p>Comfortable care and attention when you are away from home.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6">
+        <img
+          src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=900"
+          alt="Pets enjoying time together">
+      </div>
+
+      <div class="col-lg-6">
+        <h2>We Care For Pets Like Family </h2>
+
+        <p class="mt-3">
+          At PetCare Hub, we believe pets deserve the same
+          love, attention and care as every family member.
+          Our goal is to make pet parenting easier and happier.
+        </p>
+
+        <div class="check-item"><span>*</span> Trusted pet care information</div>
+        <div class="check-item"><span>*</span> Healthy lifestyle guidance</div>
+        <div class="check-item"><span>*</span> Expert grooming and wellness tips</div>
+        <div class="check-item"><span>*</span> A community of pet lovers</div>
+
+        <a href="#contact" class="btn-main mt-3">Know More →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="tips">
+  <div class="container">
+    <h2 class="section-title">Pet Care Tips & Guides</h2>
+    <p class="section-subtitle">
+      Small steps make a big difference in your pet's life.
+    </p>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="tip-card">
+          <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=700"
+            alt="Dog outdoors">
+          <div class="tip-content">
+            <h5>Daily Exercise</h5>
+            <p>Keep your pets active with suitable walks, playtime and activities.</p>
+            <a href="#contact" class="btn-main">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="tip-card">
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=700"
+            alt="Cute cat">
+          <div class="tip-content">
+            <h5>Healthy Nutrition</h5>
+            <p>Provide balanced meals and fresh drinking water according to your pet's needs.</p>
+            <a href="#contact" class="btn-main">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="tip-card">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=700"
+            alt="Dogs playing together">
+          <div class="tip-content">
+            <h5>Love & Attention</h5>
+            <p>Spend quality time with your pets and provide a safe, comfortable environment.</p>
+            <a href="#contact" class="btn-main">Learn More</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <h2>Your Pet's Happiness Starts Here!</h2>
+      <p>Give your furry friend the care, comfort and love they deserve.</p>
+      <a href="#contact" class="btn-light-custom">Contact Us Today →</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-subtitle">
+      Have questions about pet care? We'd love to hear from you!
+    </p>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="contact-box">
+          <form action="#" method="post">
+
+            <input type="text" class="form-control"
+              placeholder="Your Name" required>
+
+            <input type="email" class="form-control"
+              placeholder="Your Email" required>
+
+            <input type="text" class="form-control"
+              placeholder="Pet Type (Dog, Cat, etc.)">
+
+            <textarea class="form-control" rows="5"
+              placeholder="Write your message..." required></textarea>
+
+            <button type="submit" class="btn-main w-100">
+              Send Message →
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-lg-4">
+        <h4> PetCare Hub</h4>
+        <p>
+          Making pet parenting easier, healthier
+          and happier. Because pets are family!
+        </p>
+      </div>
+
+      <div class="col-lg-4">
+        <h5>Quick Links</h5>
+        <p><a href="#home">Home</a></p>
+        <p><a href="#services">Our Services</a></p>
+        <p><a href="#about">About Us</a></p>
+        <p><a href="#tips">Pet Care Tips</a></p>
+      </div>
+
+      <div class="col-lg-4">
+        <h5>Contact Information</h5>
+        <p> hello@petcarehub.com</p>
+        <p> Your City, India</p>
+        <p> Made with love for pets</p>
+      </div>
+
+    </div>
+  </div>
+</footer>
+</body>
+</html>
